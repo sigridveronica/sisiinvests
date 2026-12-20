@@ -1,0 +1,41 @@
+/* @sisiinvests · colores de la marca: crema, tinta, verde (dinero), rojo (solo pérdidas) */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --ink:#1A1A1A; --muted:#5C574E; --line:#DDD5C7;
+  --green:#1F7A4D; --green-soft:#E3EFE6; --on-green:#FFFFFF; --red:#D64545; --red-soft:#F7E3E1;
+  --dark:#1A1A1A; --on-dark:#F4EFE6;
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding:0 max(16px,env(safe-area-inset-left)) 48px max(16px,env(safe-area-inset-right))}
+.col{max-width:560px;margin:0 auto}
+.col.ancha{max-width:880px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(28px,7vw,40px);font-weight:900}
+h2{font-size:22px;font-weight:800;margin-top:1.6em}
+h3{font-size:17px;font-weight:800}
+p{margin:.4em 0 .9em}
+a{color:var(--green)}
+small,.muted{color:var(--muted)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px;font-family:var(--display);font-weight:800}
+.top a{color:var(--ink);text-decoration:none}
+.tag{display:inline-block;font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:var(--green-soft);padding:6px 9px;border-radius:99px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 18px;border-radius:14px;
+  font:800 16px/1.2 var(--display);text-align:center;text-decoration:none;cursor:pointer;border:2px solid var(--ink);background:var(--surface);color:var(--ink);margin:10px 0}
+.btn.prim{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.btn.oscuro{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn small{font:600 13px var(--body);color:inherit;opacity:.85}
+.btn-col{flex-direction:column;gap:2px}
+ul.lista{padding-left:1.1em;margin:.3em 0 1em}
+ul.lista li{margin:.25em 0}
+.aviso-legal{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:32px;padding-top:14px}
+.verde{color:var(--green)} .rojo{color:var(--red)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+input,select{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+@media print{body{background:#fff} .no-print{display:none!important} .card{break-inside:avoid}}

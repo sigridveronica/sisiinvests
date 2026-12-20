@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>La renta del inversor · herramienta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../estilo.css">
+<style>
+.zona{border:2px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;background:var(--surface);cursor:pointer;transition:border-color .15s}
+.zona.sobre{border-color:var(--green);background:var(--green-soft)}
+.zona strong{font-family:var(--display);font-size:18px}
+.archivos{list-style:none;padding:0;margin:10px 0}
+.archivos li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.cifra{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cifra b{display:block;font:900 24px/1.1 var(--display);margin-top:4px;font-variant-numeric:tabular-nums}
+.cifra span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabla{overflow-x:auto}
+.ruta{font-size:14px;background:var(--green-soft);border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+.avisos li{margin:.4em 0}
+.banda{background:var(--dark);color:var(--on-dark);border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0}
+.oculto{display:none!important}
+.fila-btn{display:flex;gap:10px;flex-wrap:wrap}
+.fila-btn .btn{flex:1 1 200px}
+.err{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<div class="col ancha">
+  <div class="top"><a href="../">La renta del inversor</a><small>@sisiinvests</small></div>
+
+  <div class="banda no-print">Versión de prueba (diciembre 2026). Tus archivos se leen en este ordenador y no se envían a ningún sitio. Revisa siempre el resultado antes de presentar la renta.</div>
+
+  <!-- Paso 0: código -->
+  <section id="candado" class="card no-print">
+    <h2 style="margin-top:0">Escribe tu código</h2>
+    <p>Te llegó al comprar la herramienta.</p>
+    <form id="formCodigo" autocomplete="off">
+      <input id="codigo" placeholder="RENTA-XXXXXX" aria-label="Código de compra" autocapitalize="characters">
+      <button class="btn prim" type="submit">Entrar</button>
+    </form>
+    <p id="codigoError" class="err oculto">Ese código no es correcto. Escríbelo tal cual te llegó.</p>
+    <button class="btn" id="verEjemplo" type="button">Ver un ejemplo sin código</button>
+    <p class="muted" style="margin:0">¿Aún no la tienes? <a href="../">Mira cómo funciona</a>.</p>
+  </section>
+
+  <!-- Paso 1: archivos -->
+  <section id="paso1" class="oculto no-print">
+    <h1>Sube los archivos de tus brókers</h1>
+    <p>Sube <b>todo tu historial, desde que abriste cada cuenta</b>, no solo este año. Para saber cuánto ganaste al vender, hace falta saber cuánto te costó lo que compraste, aunque fuera hace años.</p>
+    <label style="display:block;max-width:240px;margin:8px 0 14px">
+      <span class="muted">Año de la renta</span>
+      <select id="anio"><option value="2026" selected>2026 (se presenta en 2027)</option><option value="2025">2025</option></select>
+    </label>
+    <div class="zona" id="zona" tabindex="0" role="button" aria-label="Elegir archivos">
+      <strong>Arrastra aquí tus archivos CSV</strong><br><span class="muted">o toca para elegirlos. Puedes subir varios.</span>
+      <input type="file" id="fichero" accept=".csv,.txt,text/csv" multiple hidden>
+    </div>
+    <ul class="archivos" id="listaArchivos"></ul>
+    <div class="fila-btn">
+      <button class="btn prim" id="calcular" type="button" disabled>Calcular mi renta</button>
+      <button class="btn" id="borrar" type="button">Empezar de nuevo</button>
+    </div>
+
+    <h2>Cómo descargar cada archivo</h2>
+    <details><summary>Trading 212</summary>
+      <p>En la app o la web: <b>Historial</b> → <b>Exportar historial</b> (icono de descarga). Marca compras, ventas, dividendos e intereses. Elige las fechas desde que abriste la cuenta y descarga el <b>CSV</b>. Si es más de un año, puede que tengas que exportarlo en varias partes: súbelas todas.</p></details>
+    <details><summary>Interactive Brokers</summary>
+      <p>En la web (Portal del cliente): <b>Rendimiento e informes</b> → <b>Extractos</b> → <b>Actividad</b>. Periodo: <b>Anual</b>, un año cada vez (desde que abriste la cuenta). Formato: <b>CSV</b>. Súbelos todos.</p></details>
+    <details><summary>Kraken</summary>
+      <p>En la web: <b>Documentos</b> (o el menú de tu perfil) → <b>Exportar</b> → tipo <b>Operaciones</b> (<i>Trades</i>), todas las fechas, formato CSV. Descomprime el .zip y sube el archivo <b>trades.csv</b>.</p></details>
+    <details><summary>Otro bróker (plantilla)</summary>
+      <p>Si tu bróker no está, rellena <a href="plantilla-otros-brokers.csv" download>esta plantilla</a> en Excel o Google Sheets y súbela en CSV. Una fila por operación: <code>fecha; tipo (compra, venta, dividendo, interes); activo (ISIN o símbolo); nombre; cantidad; importe; moneda; comision; retencion; clase (valor o cripto)</code>.</p></details>
+  </section>
+
+  <!-- Paso 2: resultado -->
+  <section id="resultado" class="oculto">
+    <div id="esEjemplo" class="banda oculto">Esto es un ejemplo con datos inventados. Así verás tu renta con tus archivos.</div>
+    <h1 id="titRes">Tu renta</h1>
+    <div class="cifras" id="cifras"></div>
+
+    <div id="bloqueAvisos" class="card oculto"><h3>⚠ Antes de presentar, revisa esto</h3><ul class="avisos" id="avisos"></ul></div>
+
+    <h2>Qué poner en Renta Web</h2>
+    <p class="muted">Los números de casilla son los de la última campaña: si en la tuya cambian, busca el nombre del apartado.</p>
+
+    <div id="secValores"></div>
+    <div id="secCripto"></div>
+    <div id="secDividendos"></div>
+    <div id="secIntereses"></div>
+    <div id="secDoble"></div>
+
+    <details><summary>Ver cada venta, una a una</summary><div class="tabla" id="detalle"></div></details>
+
+    <div class="fila-btn no-print" style="margin-top:16px">
+      <button class="btn oscuro" type="button" onclick="window.print()">Guardar en PDF / imprimir</button>
+      <button class="btn" type="button" id="descargarCsv">Descargar en Excel (CSV)</button>
+      <button class="btn" type="button" id="volver">Cambiar archivos</button>
+    </div>
+
+    <h2>Cómo lo he calculado</h2>
+    <ul class="lista">
+      <li><b>Lo primero que compraste es lo primero que vendes</b> (lo que dice Hacienda), juntando todos tus brókers.</li>
+      <li>Todo en euros, con el <b>tipo de cambio oficial del Banco Central Europeo</b> del día de cada operación.</li>
+      <li>Las comisiones de compra suben lo que te costó, y las de venta bajan lo que cobraste.</li>
+      <li><b>Regla de los 2 meses:</b> si vendes acciones o ETF en pérdidas y recompras lo mismo 2 meses antes o después, esa pérdida no se resta este año.</li>
+      <li>Dividendos de fuera: lo que te retuvo el otro país se resta de tu renta, hasta el límite del convenio (el 15 % en EE. UU. y casi toda Europa).</li>
+    </ul>
+  </section>
+
+  <p class="aviso-legal">Herramienta de cálculo con fines informativos. No es asesoramiento fiscal ni sustituye a un asesor. Comprueba los resultados con tus documentos antes de presentar la declaración. Normativa estatal del IRPF; País Vasco y Navarra tienen sus propias normas. Tus archivos se procesan solo en tu navegador.</p>
+</div>
+
+<script src="tipos-bce.js"></script>
+<script src="motor.js"></script>
+<script src="ejemplos.js"></script>
+<script>
+(function(){
+  const HASH = '0407b2664b16b7fc7578ce8742dc37d9a8b3dc4bb7b3caa3e22ab861be09ea48';
+  const M = window.RentaMotor, fx = M.makeFX(window.TIPOS_BCE), E = M.fmtE;
+  const $ = id => document.getElementById(id);
+  let cargados = []; // {nombre, broker, eventos, avisos}
+  let ultimo = null;
+
+  async function sha(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+  function abrir(){ $('candado').classList.add('oculto'); $('paso1').classList.remove('oculto'); }
+  if (localStorage.getItem('renta-ok') === HASH) abrir();
+  $('formCodigo').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const c = $('codigo').value.trim().toUpperCase().replace(/\s/g,'');
+    if (await sha(c) === HASH) { localStorage.setItem('renta-ok', HASH); abrir(); }
+    else $('codigoError').classList.remove('oculto');
+  });
+  $('verEjemplo').addEventListener('click', () => {
+    cargados = Object.entries(window.EJEMPLOS).map(([n,t]) => ({nombre:n, ...M.leerArchivo(n,t,fx)}));
+    mostrar(true);
+  });
+
+  if (/[?&]ejemplo/.test(location.search)) setTimeout(() => $('verEjemplo').click(), 0);
+  const zona = $('zona'), fich = $('fichero');
+  zona.addEventListener('click', () => fich.click());
+  zona.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); fich.click(); } });
+  zona.addEventListener('dragover', e => { e.preventDefault(); zona.classList.add('sobre'); });
+  zona.addEventListener('dragleave', () => zona.classList.remove('sobre'));
+  zona.addEventListener('drop', e => { e.preventDefault(); zona.classList.remove('sobre'); leer(e.dataTransfer.files); });
+  fich.addEventListener('change', () => { leer(fich.files); fich.value=''; });
+
+  async function leer(files){
+    for (const f of files) {
+      const t = await f.text();
+      let r;
+      try { r = M.leerArchivo(f.name, t, fx); }
+      catch(err){ r = {broker:'?', eventos:[], avisos:[`«${f.name}»: ${err.message}`]}; }
+      cargados.push({nombre:f.name, ...r});
+    }
+    pintarLista();
+  }
+  function pintarLista(){
+    $('listaArchivos').innerHTML = cargados.map(c => `<li><span>${esc(c.nombre)}</span><span class="${c.eventos.length?'verde':'rojo'}">${c.broker==='?'?'No lo reconozco':esc(c.broker)+' · '+c.eventos.length+' movimientos'}</span></li>`).join('');
+    $('calcular').disabled = !cargados.some(c => c.eventos.length);
+  }
+  $('borrar').addEventListener('click', () => { cargados=[]; pintarLista(); });
+  $('calcular').addEventListener('click', () => mostrar(false));
+  $('volver').addEventListener('click', () => {
+    $('resultado').classList.add('oculto');
+    if (localStorage.getItem('renta-ok') === HASH) $('paso1').classList.remove('oculto'); else { cargados=[]; $('candado').classList.remove('oculto'); }
+    window.scrollTo(0,0);
+  });
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  const col = x => x < -0.005 ? 'rojo' : (x > 0.005 ? 'verde' : '');
+
+  function mostrar(ejemplo){
+    const anio = ejemplo ? 2026 : Number($('anio').value);
+    const eventos = cargados.flatMap(c => c.eventos);
+    const r = M.calcular(eventos, anio); ultimo = r;
+    const avisos = cargados.flatMap(c => c.avisos).concat(r.avisos);
+    const T = r.totales;
+    $('esEjemplo').classList.toggle('oculto', !ejemplo);
+    $('titRes').textContent = 'Tu renta de ' + anio;
+    const cifra = (t, v, sub) => `<div class="cifra"><span>${t}</span><b class="${col(v)}">${E(v)}</b>${sub?`<span>${sub}</span>`:''}</div>`;
+    $('cifras').innerHTML =
+      cifra('Acciones y ETF', T.valores.computable, T.valores.diferida ? `${E(-T.valores.diferida)} de pérdida aplazada (regla de 2 meses)` : 'ganancia o pérdida') +
+      cifra('Cripto', T.cripto.ganancia, 'ganancia o pérdida') +
+      cifra('Dividendos (brutos)', T.dividendos.bruto, T.dividendos.deducible ? `te restan ${E(T.dividendos.deducible)} por lo ya pagado fuera` : '') +
+      cifra('Intereses', T.intereses, '');
+    $('bloqueAvisos').classList.toggle('oculto', !avisos.length);
+    $('avisos').innerHTML = avisos.map(a => `<li>${esc(a)}</li>`).join('');
+
+    const tablaVentas = (lista, conRegla) => `<div class="tabla"><table><thead><tr><th>Valor</th><th class="n">Valor de transmisión</th><th class="n">Valor de adquisición</th><th class="n">Resultado</th></tr></thead><tbody>` +
+      lista.map(v => `<tr><td><b>${esc(v.nombre)}</b>${v.isin?`<br><small>${esc(v.isin)}</small>`:''}<br><small>${esc(v.brokers)} · ${v.ventas} venta${v.ventas>1?'s':''}</small>${conRegla&&v.regla2meses?`<br><small class="rojo">Regla de 2 meses: ${E(-v.perdidaDiferida)} no se resta este año</small>`:''}${v.avisoCripto?'<br><small class="rojo">Recompra en menos de un año: revisar</small>':''}</td><td class="n">${E(v.valorTransmision)}</td><td class="n">${E(v.valorAdquisicion)}</td><td class="n ${col(v.ganancia)}">${E(v.ganancia)}</td></tr>`).join('') +
+      `</tbody></table></div>`;
+
+    $('secValores').innerHTML = r.valores.length ? `<div class="card"><h3>1 · Acciones y ETF que vendiste</h3>
+      <div class="ruta">Renta Web → <b>Ganancias y pérdidas patrimoniales</b> → <b>Transmisión de acciones admitidas a negociación</b>. Añade una línea por cada valor con estos dos importes.</div>
+      ${tablaVentas(r.valores, true)}
+      <p><b>Total:</b> transmisión ${E(T.valores.transmision)} · adquisición ${E(T.valores.adquisicion)} · resultado <span class="${col(T.valores.ganancia)}">${E(T.valores.ganancia)}</span>${T.valores.diferida?` · de esa pérdida, ${E(-T.valores.diferida)} no se resta este año por la regla de los 2 meses (Renta Web te pregunta si hubo recompra: indícalo en esa línea)`:''}.</p></div>` : '';
+
+    $('secCripto').innerHTML = r.cripto.length ? `<div class="card"><h3>2 · Criptomonedas que vendiste o cambiaste</h3>
+      <div class="ruta">Renta Web → <b>Ganancias y pérdidas patrimoniales</b> → <b>Monedas virtuales</b>. Una línea por cada moneda.</div>
+      ${tablaVentas(r.cripto, false)}
+      <p><b>Total:</b> <span class="${col(T.cripto.ganancia)}">${E(T.cripto.ganancia)}</span>. Cambiar una cripto por otra o por USDT también cuenta como venta.</p></div>` : '';
+
+    $('secDividendos').innerHTML = r.dividendos.length ? `<div class="card"><h3>3 · Dividendos</h3>
+      <div class="ruta">Renta Web → <b>Rendimientos del capital mobiliario</b> → <b>Dividendos</b> (casilla 0029). Pon el importe <b>bruto</b>, antes de que te quitaran nada.</div>
+      <div class="tabla"><table><thead><tr><th>Empresa o fondo</th><th class="n">Bruto</th><th class="n">Retenido</th></tr></thead><tbody>${
+        r.dividendos.map(d => `<tr><td><b>${esc(d.nombre)}</b><br><small>${esc(d.isin||'')} ${d.pais?'· '+esc(d.pais):''}</small></td><td class="n">${E(d.bruto)}</td><td class="n">${E(d.retencion)}</td></tr>`).join('')
+      }</tbody></table></div>
+      <p><b>Total bruto:</b> ${E(T.dividendos.bruto)}${T.dividendos.retencionEspana?` · retenciones en España: ${E(T.dividendos.retencionEspana)} (van en la casilla de retenciones de esa misma línea)`:''}.</p></div>` : '';
+
+    $('secIntereses').innerHTML = T.intereses ? `<div class="card"><h3>4 · Intereses</h3>
+      <div class="ruta">Renta Web → <b>Rendimientos del capital mobiliario</b> → <b>Intereses de cuentas y depósitos</b> (casilla 0027).</div>
+      <p><b>${E(T.intereses)}</b> de ${[...new Set(r.intereses.map(i => i.broker))].join(', ')}.</p></div>` : '';
+
+    const fuera = r.dividendos.filter(d => d.extranjero);
+    $('secDoble').innerHTML = T.dividendos.deducible ? `<div class="card"><h3>5 · Lo que ya pagaste fuera (para no pagar dos veces)</h3>
+      <div class="ruta">Renta Web → <b>Deducciones</b> → <b>Deducción por doble imposición internacional</b> (casilla 0588).</div>
+      <ul class="lista"><li>Rendimientos obtenidos en el extranjero: <b>${E(fuera.reduce((s,d)=>s+d.bruto,0))}</b></li>
+      <li>Impuesto pagado en el extranjero que puedes restar: <b class="verde">${E(T.dividendos.deducible)}</b></li></ul>
+      <p class="muted">Si te retuvieron más del límite del convenio, la diferencia no la devuelve Hacienda: se pide al país de origen.</p></div>` : '';
+
+    $('detalle').innerHTML = `<table><thead><tr><th>Fecha</th><th>Valor</th><th>Bróker</th><th class="n">Cantidad</th><th class="n">Transmisión</th><th class="n">Adquisición</th><th class="n">Resultado</th></tr></thead><tbody>${
+      r.ventasDetalle.map(v => `<tr><td>${v.fecha}</td><td>${esc(v.nombre)}</td><td>${esc(v.broker)}</td><td class="n">${M.fmtN(v.cantidad)}</td><td class="n">${E(v.valorTransmision)}</td><td class="n">${E(v.valorAdquisicion)}</td><td class="n ${col(v.ganancia)}">${E(v.ganancia)}</td></tr>`).join('')
+    }</tbody></table>`;
+
+    $('candado').classList.add('oculto'); $('paso1').classList.add('oculto'); $('resultado').classList.remove('oculto');
+    window.scrollTo(0,0);
+  }
+
+  $('descargarCsv').addEventListener('click', () => {
+    if (!ultimo) return;
+    const n = x => (Math.round(x*100)/100).toString().replace('.', ',');
+    const filas = [['Apartado','Valor','ISIN','Valor de transmisión','Valor de adquisición','Resultado','Bruto','Retenido','Deducible']];
+    ultimo.valores.forEach(v => filas.push(['Acciones y ETF', v.nombre, v.isin, n(v.valorTransmision), n(v.valorAdquisicion), n(v.ganancia), '', '', '']));
+    ultimo.cripto.forEach(v => filas.push(['Cripto', v.nombre, '', n(v.valorTransmision), n(v.valorAdquisicion), n(v.ganancia), '', '', '']));
+    ultimo.dividendos.forEach(d => filas.push(['Dividendos', d.nombre, d.isin, '', '', '', n(d.bruto), n(d.retencion), n(d.deducible)]));
+    if (ultimo.totales.intereses) filas.push(['Intereses', 'Total', '', '', '', '', n(ultimo.totales.intereses), '', '']);
+    const csv = '﻿' + filas.map(f => f.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = `renta-${ultimo.anio}.csv`; a.click();
+  });
+})();
+</script>
+</body>
+</html>

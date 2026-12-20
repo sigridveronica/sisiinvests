@@ -1,0 +1,17 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Activity Statement
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Listing Exch,Multiplier,Type
+Financial Instrument Information,Data,Stocks,MSFT,MICROSOFT CORP,272093,US5949181045,NASDAQ,1,COMMON
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,USD,MSFT,"2025-03-03, 10:00:00",5,400,400,-2000,-1,2001,0,0,O
+Trades,Data,Order,Stocks,USD,MSFT,"2026-09-01, 10:00:00",-5,500,500,2500,-1,-2001,498,0,C
+Trades,SubTotal,,Stocks,USD,MSFT,,0,,,500,-2,0,498,0,
+Trades,Data,Order,Forex,EUR,EUR.USD,"2026-02-02, 09:00:00",-1000,1.08,,1080,-2,,,0,
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2026-06-12,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),4.15
+Dividends,Data,Total,,,4.15
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2026-06-12,MSFT(US5949181045) Cash Dividend USD 0.83 per Share - US Tax,-0.62,
+Interest,Header,Currency,Date,Description,Amount
+Interest,Data,EUR,2026-07-03,EUR Credit Interest for Jun-2026,2.10
+Interest,Data,Total,,,2.10

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La renta del inversor · @sisiinvests</title>
+<meta name="description" content="Sube el informe de tu bróker y te dice qué poner en cada casilla de la renta. Tus datos no salen de tu ordenador.">
+<meta property="og:title" content="La renta del inversor">
+<meta property="og:description" content="Sube el informe de tu bróker y te dice qué poner en cada casilla de la renta.">
+<meta property="og:image" content="https://sigridveronica.github.io/sisiinvests/sisi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+.hero{padding:22px 0 4px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.pasos{counter-reset:p;list-style:none;padding:0;margin:10px 0}
+.pasos li{counter-increment:p;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line)}
+.pasos li:before{content:counter(p);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--on-dark);font:800 15px/30px var(--display);text-align:center}
+.brokers{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.brokers span{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
+.precio{font:900 40px/1 var(--display)}
+.precio small{font:600 15px var(--body);color:var(--muted)}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<main class="col">
+  <div class="top"><a href="../">← @sisiinvests</a><span class="tag">Renta 2026</span></div>
+
+  <section class="hero">
+    <h1>Tu renta de inversor, <em>en 10 minutos</em></h1>
+    <p>Sube el archivo de tu bróker y te dice <b>exactamente qué poner en cada casilla</b> de Renta Web: lo que ganaste o perdiste vendiendo, tus dividendos de fuera, tus intereses y tu cripto.</p>
+  </section>
+
+  <div class="card">
+    <h3>Para quién es</h3>
+    <p style="margin-bottom:0">Si usas un bróker de fuera, <b>Hacienda no tiene tus datos y no salen en el borrador</b>. Te toca calcularlo a ti: qué acciones vendiste primero, el cambio del dólar de cada día, lo que te retuvo EE. UU.… Con 3 operaciones se hace a mano. Con 100, no.</p>
+  </div>
+
+  <h2>Cómo funciona</h2>
+  <ol class="pasos">
+    <li>Descargas el historial de tu bróker (te explico cómo, son 2 minutos).</li>
+    <li>Lo arrastras a la herramienta. <b>Tus archivos no salen de tu ordenador</b>: no se suben a ningún sitio.</li>
+    <li>Te dice qué poner en cada apartado de Renta Web y te avisa de los errores típicos.</li>
+  </ol>
+
+  <h2>Brókers que lee</h2>
+  <div class="brokers"><span>Trading 212</span><span>Interactive Brokers</span><span>Kraken</span><span>Cualquier otro, con una plantilla</span></div>
+
+  <h2>Lo que calcula por ti</h2>
+  <ul class="lista">
+    <li><b>Lo primero que compraste es lo primero que vendes</b>, juntando todos tus brókers, como pide Hacienda.</li>
+    <li>Todo en euros, con el <b>tipo de cambio oficial del día</b> de cada operación.</li>
+    <li>La <b>regla de los 2 meses</b>: te avisa si una pérdida no se puede restar este año.</li>
+    <li>Los <b>dividendos de EE. UU.</b>: lo que ya te quitaron allí, para que no pagues dos veces.</li>
+    <li>La <b>cripto</b>: también cuando cambiaste una por USDT, que Hacienda cuenta como venta.</li>
+  </ul>
+
+  <div class="card" id="comprar">
+    <div class="precio" id="precio">49 € <small>· precio de lanzamiento</small></div>
+    <p class="muted">Un pago, para tu renta de 2026 (se presenta de abril a junio de 2027).</p>
+    <a class="btn prim oculto" id="btnComprar" href="#">Comprar</a>
+    <div id="reserva">
+      <a class="btn prim" id="btnReservar" href="#">Reserva tu plaza · escríbeme «RENTA»</a>
+      <p class="muted" style="margin:0">Las primeras 100 personas lo tendrán al precio de lanzamiento. Te escribo cuando esté abierta la compra.</p>
+    </div>
+    <a class="btn" href="herramienta/?ejemplo">Ver un ejemplo</a>
+  </div>
+
+  <h2>Preguntas</h2>
+  <details><summary>¿Mis datos están seguros?</summary><p>Sí. La herramienta funciona dentro de tu navegador: los archivos se leen en tu ordenador y no se envían a ningún servidor, ni siquiera a mí.</p></details>
+  <details><summary>¿Y si mi bróker no está?</summary><p>Puedes rellenar una plantilla sencilla con tus operaciones (viene dentro). Y escríbeme: los brókers que más me pidáis serán los siguientes.</p></details>
+  <details><summary>Mi bróker es español, ¿me sirve?</summary><p>Si tu bróker o banco es español, normalmente Hacienda ya tiene tus datos y salen en el borrador: revísalos, pero quizá no la necesites. Donde más ayuda es con brókers de fuera y con cripto.</p></details>
+  <details><summary>¿Es asesoramiento fiscal?</summary><p>No. Es una herramienta de cálculo: hace las cuentas como dice la normativa y te explica dónde va cada número, pero la declaración la presentas tú. Si tu caso es complicado (opciones, futuros, fusiones de empresas), consulta con un asesor.</p></details>
+  <details><summary>¿Vale para el País Vasco o Navarra?</summary><p>Está hecha con la normativa estatal. Allí tienen sus propias normas, así que revísalo con tu Hacienda foral.</p></details>
+
+  <p class="aviso-legal">Herramienta de cálculo con fines informativos; no es asesoramiento fiscal. Comprueba los resultados antes de presentar tu declaración.</p>
+</main>
+<script src="../config.js"></script>
+<script>
+(function(){
+  const S = window.SISI || {};
+  if (S.precioRenta) document.getElementById('precio').firstChild.nodeValue = S.precioRenta + ' ';
+  if (S.stripeRenta) {
+    const b = document.getElementById('btnComprar'); b.href = S.stripeRenta; b.textContent = 'Comprar · ' + (S.precioRenta || '');
+    b.classList.remove('oculto'); document.getElementById('reserva').classList.add('oculto');
+  } else {
+    document.getElementById('btnReservar').href = S.formLista || S.mensaje;
+  }
+})();
+</script>
+</body>
+</html>

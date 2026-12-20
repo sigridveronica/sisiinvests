@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sisi · @sisiinvests</title>
+<meta name="description" content="Ingeniera aeronáutica. Te explico el dinero con números: ahorro, inversión y Hacienda.">
+<meta property="og:title" content="Sisi · @sisiinvests">
+<meta property="og:description" content="Ingeniera aeronáutica. Te explico el dinero con números.">
+<meta property="og:image" content="https://sigridveronica.github.io/sisiinvests/sisi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.perfil{text-align:center;padding:28px 0 6px}
+.perfil img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.perfil h1{font-size:28px;margin:12px 0 4px}
+.perfil p{margin:0 auto;max-width:380px;color:var(--muted)}
+.grupo{margin-top:22px}
+.grupo h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.nota{font-size:13px;color:var(--muted);margin:2px 4px 10px}
+</style>
+</head>
+<body>
+<main class="col">
+  <section class="perfil">
+    <img src="sisi.jpg" alt="Sisi">
+    <h1>Sisi</h1>
+    <p>Ingeniera aeronáutica. Te explico el dinero con números: ahorro, inversión y Hacienda, sin rollo.</p>
+  </section>
+
+  <div class="grupo">
+    <a class="btn prim btn-col" href="renta/">La renta del inversor <small>Sube el informe de tu bróker y te dice qué poner en cada casilla</small></a>
+    <a class="btn btn-col" id="mentorias" href="#">Mentoría 1 a 1 <small>Ordenamos tu sueldo y tus inversiones juntas · 70 €</small></a>
+    <a class="btn btn-col oculto" id="whatsapp" href="#">Canal de WhatsApp <small>Lo que pasa con tu dinero, cada semana, gratis</small></a>
+    <a class="btn btn-col oculto" id="lista" href="#">Apúntate a la lista <small>Te aviso de lo nuevo antes que a nadie</small></a>
+  </div>
+
+  <div class="grupo oculto" id="grupoUso">
+    <h2>Lo que uso yo</h2>
+    <a class="btn btn-col oculto" id="ibkr" href="#" rel="sponsored noopener">Interactive Brokers <small>El bróker que uso para acciones y ETF</small></a>
+    <a class="btn btn-col oculto" id="kraken" href="#" rel="sponsored noopener">Kraken <small>Donde compro cripto</small></a>
+    <p class="nota">Son enlaces de invitación: si abres una cuenta, yo me llevo un premio y a ti no te cuesta nada. Invertir tiene riesgo y puedes perder dinero; la cripto es muy volátil y no está regulada como la bolsa.</p>
+  </div>
+
+  <div class="grupo">
+    <h2>Hablamos</h2>
+    <a class="btn oscuro" id="mensaje" href="#">Escríbeme por Instagram</a>
+    <a class="btn" id="instagram" href="#">Sígueme en Instagram</a>
+    <p class="nota">Para colaboraciones con marcas o empresas, escríbeme también por aquí.</p>
+  </div>
+
+  <p class="aviso-legal">Contenido formativo. No es asesoramiento financiero ni fiscal personalizado.</p>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+  const S = window.SISI || {};
+  const pon = (id, url) => { const el = document.getElementById(id); if (!el) return; if (url) { el.href = url; el.classList.remove('oculto'); } else el.classList.add('oculto'); };
+  pon('mentorias', S.mentorias); pon('whatsapp', S.whatsappCanal); pon('lista', S.formLista);
+  pon('ibkr', S.ibkrRef); pon('kraken', S.krakenRef);
+  pon('mensaje', S.mensaje); pon('instagram', S.instagram);
+  if (S.ibkrRef || S.krakenRef) document.getElementById('grupoUso').classList.remove('oculto');
+  document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = (a.rel ? a.rel + ' ' : '') + 'noopener'; });
+})();
+</script>
+<style>.oculto{display:none!important}</style>
+</body>
+</html>

@@ -1,0 +1,4 @@
+﻿fecha;tipo;activo;nombre;cantidad;importe;moneda;comision;retencion;clase
+2025-03-10;compra;US0378331005;Apple;5;850;USD;1;;valor
+2026-08-20;venta;US0378331005;Apple;5;1100;USD;1;;valor
+2026-05-15;dividendo;US0378331005;Apple;;1,25;USD;;0,19;valor
